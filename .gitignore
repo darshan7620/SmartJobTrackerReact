@@ -12,9 +12,7 @@ Thumbs.db
 .classpath
 .project
 
-# Java / Maven
-backend/target/
-*.class
+# Logs
 *.log
 
 # Node / Vite

@@ -1,17 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AuthContext } from './authContextObject'
 import * as authService from '../services/authService'
-import { clearToken, getToken, setToken } from '../services/tokenStore'
+import { clearSession, getSession, saveSession } from '../services/storage/sessionStore.js'
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
-  // Only block the UI while we try to restore a session from a persisted token.
-  // When no token is stored this is already false, so nothing synchronously
-  // needs to change during the initial effect.
-  const [initializing, setInitializing] = useState(() => Boolean(getToken()))
+  // Block UI only while restoring an existing local session.
+  const [initializing, setInitializing] = useState(() => Boolean(getSession()))
 
   useEffect(() => {
-    if (!getToken()) {
+    const session = getSession()
+    if (!session) {
       return undefined
     }
 
@@ -23,7 +22,7 @@ export function AuthProvider({ children }) {
       })
       .catch(() => {
         if (active) {
-          clearToken()
+          clearSession()
           setUser(null)
         }
       })
@@ -39,9 +38,13 @@ export function AuthProvider({ children }) {
   // Resolves with the authenticated user so the caller can route by role.
   const login = useCallback(async (credentials) => {
     const data = await authService.login(credentials)
-    setToken(data.token)
-    setUser(data.user)
-    return data.user
+    // Preserve response contract; local auth uses session storage (no JWT).
+    if (data?.user) {
+      saveSession({ userId: data.user.id, role: data.user.role, username: data.user.username })
+      setUser(data.user)
+      return data.user
+    }
+    throw new Error('Login failed.')
   }, [])
 
   const register = useCallback(async (payload) => {
@@ -49,7 +52,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   const logout = useCallback(() => {
-    clearToken()
+    clearSession()
     setUser(null)
   }, [])
 

@@ -3,8 +3,7 @@ import { useAuth } from '../context/useAuth'
 import { dashboardPathForRole, loginPathForRole } from '../routes/roles'
 import LoadingSpinner from './LoadingSpinner'
 
-// UI-only guard. The backend independently enforces authentication and roles on
-// every request; this simply avoids rendering screens the user cannot use.
+// UI guard backed by local session state. Service/domain layers also enforce role/ownership checks.
 function ProtectedRoute({ allowedRole }) {
   const { user, initializing } = useAuth()
   const location = useLocation()

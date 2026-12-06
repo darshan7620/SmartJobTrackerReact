@@ -1,0 +1,14 @@
+{
+  "name": "smart-job-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Frontend-only Smart Job Tracker (React + Vite + localStorage)",
+  "scripts": {
+    "dev:all": "npm --prefix frontend run dev -- --host 0.0.0.0 --port 5173",
+    "dev": "npm --prefix frontend run dev -- --host 0.0.0.0 --port 5173",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "preview": "npm --prefix frontend run preview",
+    "test": "node --test frontend/src/services/__tests__/storageManager.test.js frontend/src/services/__tests__/storageSchema.test.js frontend/src/services/__tests__/storageInitializer.test.js frontend/src/services/__tests__/sessionStore.test.js frontend/src/services/__tests__/repositories.test.js frontend/src/services/__tests__/domainRules.test.js frontend/src/services/__tests__/localServices.test.js frontend/src/services/__tests__/localAuth.test.js frontend/src/services/__tests__/aiMatcher.test.js frontend/src/services/__tests__/demoJobsSeed.test.js"
+  }
+}
